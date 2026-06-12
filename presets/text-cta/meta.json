@@ -1,0 +1,16 @@
+{
+  "name": "text-cta",
+  "title": "テキストCTA（見出し+本文+ボタン）",
+  "description": "セクションタイトル・サブテキスト・1つのCTAボタンだけのシンプルなセクション。動画も画像も不要。FAQの代替、お知らせバー、新機能告知、キャンペーン告知等に使える。",
+  "required_inputs": ["headline", "cta_label", "cta_url"],
+  "optional_inputs": ["subtitle", "section_id", "accent_color"],
+  "input_schema_example": {
+    "headline": "新機能のご案内",
+    "subtitle": "より使いやすくなった新ダッシュボードを公開しました。",
+    "cta_label": "詳しく見る",
+    "cta_url": "https://example.com/whats-new",
+    "section_id": "tc-banner",
+    "accent_color": "#FF7A00"
+  },
+  "supports_mode_c": false
+}

@@ -1,0 +1,8 @@
+{# text-cta preset — シンプルテキストCTA #}
+<section class="TcSection" id="{{ section_id|default('tc-banner') }}">
+  <div class="TcInner">
+    <h2 class="TcTitle">{{ headline }}</h2>
+    {% if subtitle %}<p class="TcSubtitle">{{ subtitle }}</p>{% endif %}
+    <a class="TcButton" href="{{ cta_url }}" target="_blank" rel="noopener noreferrer">{{ cta_label }}</a>
+  </div>
+</section>

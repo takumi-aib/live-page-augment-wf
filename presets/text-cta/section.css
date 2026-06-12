@@ -1,0 +1,59 @@
+/* text-cta preset — additive styles */
+
+.TcSection {
+  --tc-accent: var(--tc-accent-override, #FF7A00);
+  background: transparent;
+  padding: 64px 0 72px;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .TcSection { padding: 48px 16px 56px; }
+}
+
+.TcInner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.TcTitle {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 0;
+  color: #1A1A1A;
+}
+@media (max-width: 768px) {
+  .TcTitle { font-size: 22px; }
+}
+
+.TcSubtitle {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  margin: 0;
+}
+
+.TcButton {
+  display: inline-block;
+  max-width: 280px;
+  width: 100%;
+  padding: 16px 32px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tc-accent);
+  text-align: center;
+  border: 2px solid var(--tc-accent);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.TcButton:hover {
+  background: var(--tc-accent);
+  color: #FFF;
+}

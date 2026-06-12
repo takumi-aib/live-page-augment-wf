@@ -1,0 +1,8 @@
+# live-page-augment-wf — Python 依存（install.sh が venv にインストール）
+# 系ツール（wget / ffmpeg）は pip では入らない。install.sh が存在チェックして案内する。
+playwright>=1.40
+Pillow>=10.0
+Jinja2>=3.1
+python-dotenv>=1.0
+google-genai>=0.3
+yt-dlp>=2024.1.1

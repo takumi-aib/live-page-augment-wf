@@ -1,0 +1,9 @@
+{
+  "_comment": "Claude Code 用 Figma 公式 MCP（リモート・OAuth）。トークンは保存されず、初回にブラウザでログイン承認するだけ。これをプロジェクトルートに置くと Claude Code が figma MCP を読み込む。詳細・最新の URL/transport は SETUP.md と Figma 公式ドキュメントを参照。",
+  "mcpServers": {
+    "figma": {
+      "type": "sse",
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{# Jinja2 template for video-carousel preset. #}
+{# Required: section_id, videos[]                                   #}
+{# Optional: headline, subtitle, cta_label, cta_url                 #}
+<section class="VcSection" id="{{ section_id|default('ws-archive') }}" aria-labelledby="vc-section-title">
+  <div class="VcInner">
+    <div class="VcHeader">
+      {% if headline %}<h2 class="VcTitle" id="vc-section-title">{{ headline }}</h2>{% endif %}
+      {% if subtitle %}<p class="VcSubtitle">{{ subtitle }}</p>{% endif %}
+    </div>
+    <div class="VcCarouselWrap">
+      <button class="VcArrow VcArrow--prev" type="button" aria-label="前のスライドへ">‹</button>
+      <button class="VcArrow VcArrow--next" type="button" aria-label="次のスライドへ">›</button>
+      <div class="VcCarousel" role="region" aria-label="動画カルーセル">
+        {% for v in videos %}
+        <article class="VcCard">
+          <div class="VcVideoWrap" data-video-id="{{ v.id }}" data-video-source="{{ v.source }}" data-video-hash="{{ v.hash|default('') }}" data-video-url="{{ v.link_url|default('') }}" role="button" tabindex="0" aria-label="{{ v.title }}を再生">
+            <img class="VcThumb" src="{{ v.thumbnail|default('./assets/thumb_' + v.id + '.jpg') }}" alt="{{ v.title }}" width="640" height="360" loading="lazy"/>
+            <span class="VcPlayBtn" aria-hidden="true">▶</span>
+            {% if v.duration %}<span class="VcDuration">{{ v.duration }}</span>{% endif %}
+          </div>
+          <div class="VcMeta">
+            <h3 class="VcCardTitle">{{ v.title }}</h3>
+            {% if v.link_url %}<a class="VcLink" href="{{ v.link_url }}" target="_blank" rel="noopener noreferrer">{{ v.link_label|default('全編を見る') }}</a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% if cta_url and cta_label %}
+    <div class="VcFooter">
+      <a class="VcAllBtn" href="{{ cta_url }}" target="_blank" rel="noopener noreferrer">{{ cta_label }}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,34 @@
+{
+  "headline": "見逃したセミナーも、いつでも見放題。",
+  "subtitle": "人気の過去コンテンツを、好きなときに何度でも。",
+  "cta_label": "他のアーカイブ動画を見る",
+  "cta_url": "https://example.com/archives",
+  "auto_thumbnail": true,
+  "section_id": "archive-carousel",
+  "videos": [
+    {
+      "id": "VIDEO_ID_1",
+      "source": "vimeo",
+      "hash": "PRIVATE_HASH_1",
+      "title": "サンプル動画タイトル1",
+      "duration": "12:34",
+      "link_label": "全編を見る",
+      "link_url": "https://vimeo.com/VIDEO_ID_1/PRIVATE_HASH_1"
+    },
+    {
+      "id": "VIDEO_ID_2",
+      "source": "youtube",
+      "title": "サンプル動画タイトル2（YouTube公開動画）",
+      "duration": "08:21",
+      "link_url": "https://www.youtube.com/watch?v=VIDEO_ID_2"
+    },
+    {
+      "id": "VIDEO_ID_3",
+      "source": "mp4",
+      "title": "サンプル動画タイトル3（直リンクmp4）",
+      "duration": "05:00",
+      "thumbnail": "https://example.com/assets/thumb3.jpg",
+      "link_url": "https://example.com/videos/sample3.mp4"
+    }
+  ]
+}

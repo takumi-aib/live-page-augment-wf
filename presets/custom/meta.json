@@ -1,0 +1,14 @@
+{
+  "name": "custom",
+  "title": "完全カスタム（HTML/CSS/JS直接指定）",
+  "description": "プリセット化するほどでもない一回限りのモック向け。inputs.json に html/css/js を直接書き込んでコアパイプラインだけ通す。",
+  "required_inputs": ["html"],
+  "optional_inputs": ["css", "js", "section_id"],
+  "input_schema_example": {
+    "section_id": "my-section",
+    "html": "<section id='my-section'><h2>こんにちは</h2></section>",
+    "css": ".MySec { padding: 32px; }",
+    "js": "console.log('loaded')"
+  },
+  "supports_mode_c": false
+}

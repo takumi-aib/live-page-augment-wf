@@ -1,0 +1,123 @@
+/* video-carousel preset — additive styles (host CSS は無改変前提) */
+
+:root {
+  --vc-accent: #FF7A00;
+  --vc-text: #1A1A1A;
+  --vc-muted: #6B6B6B;
+  --vc-card-bg: #FFFFFF;
+  --vc-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --vc-radius: 16px;
+}
+
+.VcSection { background: transparent; padding: 64px 0 72px; position: relative; }
+@media (max-width: 768px) { .VcSection { padding: 48px 0 56px; } }
+
+.VcInner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 768px) { .VcInner { padding: 0 16px; } }
+
+.VcHeader { text-align: center; margin-bottom: 40px; }
+.VcTitle { font-size: 30px; font-weight: 800; line-height: 1.4; color: var(--vc-text); margin: 0 0 10px; }
+@media (max-width: 768px) { .VcTitle { font-size: 22px; } }
+.VcSubtitle { font-size: 15px; color: var(--vc-muted); margin: 0; line-height: 1.6; }
+
+.VcCarouselWrap { position: relative; }
+.VcCarousel {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; padding: 8px 16px 24px; margin: 0 -16px;
+}
+.VcCarousel::-webkit-scrollbar { height: 6px; }
+.VcCarousel::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+@media (max-width: 768px) { .VcCarousel { gap: 12px; padding: 8px 16px 20px; } }
+
+.VcCard {
+  flex: 0 0 420px; scroll-snap-align: start; background: var(--vc-card-bg);
+  border-radius: var(--vc-radius); overflow: hidden; box-shadow: var(--vc-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex; flex-direction: column;
+}
+@media (hover: hover) { .VcCard:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); } }
+@media (max-width: 768px) { .VcCard { flex: 0 0 320px; } }
+
+.VcVideoWrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; cursor: pointer; overflow: hidden; }
+.VcThumb { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease, filter 0.3s ease; }
+.VcVideoWrap:hover .VcThumb { transform: scale(1.04); filter: brightness(0.85); }
+
+.VcPlayBtn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(0,0,0,0.7); border: 2px solid #FFF; color: #FFF;
+  font-size: 24px; display: flex; align-items: center; justify-content: center;
+  padding-left: 4px; pointer-events: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.VcVideoWrap:hover .VcPlayBtn { background: var(--vc-accent); transform: translate(-50%, -50%) scale(1.08); }
+
+.VcDuration {
+  position: absolute; right: 8px; bottom: 8px;
+  background: rgba(0,0,0,0.78); color: #FFF; font-size: 12px; font-weight: 600;
+  padding: 3px 8px; border-radius: 4px; letter-spacing: 0.02em;
+}
+
+.VcMeta { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.VcCardTitle {
+  font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--vc-text); margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.VcLink {
+  align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--vc-accent);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  transition: gap 0.2s ease;
+}
+.VcLink::after { content: "→"; }
+.VcLink:hover { gap: 8px; text-decoration: underline; }
+
+.VcArrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #1A1A1A; border: 2px solid #E7E7E7; color: #FFF; font-size: 20px;
+  cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 5;
+}
+.VcArrow:hover { background: var(--vc-accent); }
+.VcArrow--prev { left: -8px; }
+.VcArrow--next { right: -8px; }
+@media (min-width: 769px) { .VcArrow { display: flex; } }
+
+.VcFooter { text-align: center; }
+.VcAllBtn {
+  display: inline-block; max-width: 280px; padding: 16px 24px; margin: 40px auto 0;
+  font-size: 14px; font-weight: 700; color: var(--vc-accent); text-align: center;
+  border: 2px solid var(--vc-accent); border-radius: 4px; text-decoration: none; transition: 0.5s;
+}
+@media (max-width: 768px) { .VcAllBtn { max-width: 100%; width: 100%; box-sizing: border-box; } }
+.VcAllBtn:hover { background: var(--vc-accent); color: #FFF; }
+
+/* Modal player */
+.VcModal {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex; align-items: center; justify-content: center;
+  padding: 56px 24px 24px;
+  animation: VcModalIn 0.18s ease-out;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+@media (max-width: 768px) { .VcModal { padding: 56px 12px 12px; } }
+@keyframes VcModalIn { from { opacity: 0; } to { opacity: 1; } }
+
+.VcModalBox {
+  position: relative; width: 100%; max-width: 1120px; aspect-ratio: 16/9;
+  background: #000; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+  animation: VcModalBoxIn 0.22s ease-out;
+}
+@keyframes VcModalBoxIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.VcModalIframe { width: 100%; height: 100%; border: 0; display: block; }
+.VcModalClose {
+  position: absolute; top: -48px; right: 0; width: 40px; height: 40px;
+  border-radius: 50%; background: rgba(255,255,255,0.15); border: 0;
+  color: #FFF; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease; padding: 0;
+}
+.VcModalClose:hover, .VcModalClose:focus-visible {
+  background: rgba(255,255,255,0.3); transform: scale(1.06); outline: none;
+}

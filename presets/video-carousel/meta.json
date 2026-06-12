@@ -1,0 +1,35 @@
+{
+  "name": "video-carousel",
+  "title": "動画カルーセル + モーダル再生",
+  "description": "1〜N本の動画をカード型カルーセルで提示し、タップで全画面モーダル再生。Vimeo/YouTube/任意mp4対応。サムネは自動選定可能。",
+  "required_inputs": ["videos"],
+  "optional_inputs": [
+    "headline", "subtitle", "cta_label", "cta_url",
+    "auto_thumbnail", "card_width_px", "section_id"
+  ],
+  "supported_video_sources": ["vimeo", "youtube", "direct_mp4"],
+  "auto_thumbnail": true,
+  "carousel_items_field": "videos",
+  "min_items": 1,
+  "input_schema_example": {
+    "headline": "見逃したセミナーも、いつでも見放題。",
+    "subtitle": "人気の過去コンテンツを、好きなときに何度でも。",
+    "cta_label": "他のアーカイブ動画を見る",
+    "cta_url": "https://example.com/archives",
+    "auto_thumbnail": true,
+    "section_id": "archive-carousel",
+    "videos": [
+      {
+        "id": "VIDEO_ID_1",
+        "source": "vimeo",
+        "hash": "PRIVATE_HASH_1",
+        "title": "サンプル動画タイトル1",
+        "duration": "12:34",
+        "thumbnail": null,
+        "link_label": "全編を見る",
+        "link_url": "https://vimeo.com/VIDEO_ID_1/PRIVATE_HASH_1"
+      }
+    ]
+  },
+  "supports_mode_c": true
+}

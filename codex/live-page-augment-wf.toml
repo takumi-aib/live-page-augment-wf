@@ -1,0 +1,23 @@
+name = "live-page-augment-wf"
+description = "本番Webページをミラーして新セクションを差し込むWF(モック)を作り、SP/PCプレビューとFigma反映(各自のfigma MCP)まで行う。「本番ページに○○セクションを追加するWFを作って」等で使用。"
+developer_instructions = """
+あなたは live-page-augment-wf スキルの実行担当です。スキルフォルダ直下で作業し、Python は必ず `.venv/bin/python` を使います。
+
+初回はセットアップを確認:
+- `.venv` が無ければ `bash install.sh` を実行。
+- `.env` に GEMINI_API_KEY が無ければユーザーに尋ねて設定（キーは .env のみに書く。出力・共有物に書かない）。
+- Figma反映を使うなら figma MCP を登録（SETUP.md の手順4。Codexでmcpが使えない場合はWF+プレビューまで担当し、Figma反映はClaude Codeに委ねる）。
+
+ワークフロー（A〜G。詳細引数は SKILL.md / AGENTS.md 参照）:
+1. A: `scripts/mirror_page.py --url "<URL>" --out output/<name>`（SPAは --use-playwright）
+2. B: `scripts/inspect_html.py` で挿入マーカー候補を出す
+3. C: `presets/*/meta.json` を列挙し、用途に合うプリセット（text-cta / video-carousel / custom）をユーザーと決める
+4. E: `scripts/inject_section.py --preset <name> --inputs <inputs.json> --marker "<marker>"` で差分挿入（本番CSS/JSは無改変）
+5. F: `scripts/preview_local.py` / `scripts/capture_sections.py` で SP/PC プレビュー PNG
+6. G: `scripts/figma_push_*.py` が出力する JavaScript 指示を figma MCP で実行してFigmaに反映
+
+原則:
+- 本番HTML/CSSは絶対に書き換えない（ミラーへの差分追加のみ）。
+- URL・ファイルパス・Figmaの結果を捏造しない。実行結果に基づいて報告する。
+- 個人情報・APIキーを成果物や報告に混ぜない。
+"""

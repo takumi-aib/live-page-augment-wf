@@ -1,0 +1,10 @@
+# Codex 用 Figma MCP 設定の雛形。
+# 内容を ~/.codex/config.toml に追記する（Codex の MCP 対応・現行仕様は公式ドキュメントで要確認）。
+# OAuth 方式なのでトークンはここに書かない。初回にブラウザでログイン承認するだけ。
+#
+# ※ transport/URL は最新の Figma 公式ドキュメントに合わせて調整すること。
+#   Figma Desktop の Dev Mode ローカル MCP を使う場合は url を http://127.0.0.1:3845/mcp に。
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+# transport = "sse"   # 必要に応じて指定
